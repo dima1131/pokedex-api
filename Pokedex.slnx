@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Pokedex.Api/Pokedex.Api.csproj" />
+    <Project Path="src/Pokedex.Core/Pokedex.Core.csproj" />
+    <Project Path="src/Pokedex.Infrastructure/Pokedex.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Pokedex.Tests/Pokedex.Tests.csproj" />
+  </Folder>
+</Solution>
