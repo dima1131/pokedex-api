@@ -11,17 +11,16 @@ public static class DependencyInjection
     public static IServiceCollection AddInfrastructure(
         this IServiceCollection services, IConfiguration configuration)
     {
-        services.AddHttpClient<PokeApiClient>(c =>
-            c.BaseAddress = new Uri(configuration["ExternalApis:PokeApi"]!));
+        services.AddHttpClient<IPokemonSource, PokeApiClient>(c =>
+            c.BaseAddress = new Uri(configuration["ExternalApis:PokeApi"]
+                ?? throw new InvalidOperationException("ExternalApis:PokeApi is required")));
 
-        services.AddHttpClient<FunTranslationsClient>(c =>
+        services.AddHttpClient<ITranslator, FunTranslationsClient>(c =>
         {
-            c.BaseAddress = new Uri(configuration["ExternalApis:FunTranslations"]!);
+            c.BaseAddress = new Uri(configuration["ExternalApis:FunTranslations"]
+                ?? throw new InvalidOperationException("ExternalApis:FunTranslations is required"));
             c.Timeout = TimeSpan.FromSeconds(3);
         });
-
-        services.AddScoped<IPokemonSource, PokeApiClient>();
-        services.AddScoped<ITranslator, FunTranslationsClient>();
 
         return services;
     }
